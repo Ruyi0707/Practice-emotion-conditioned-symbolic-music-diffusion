@@ -1,0 +1,16 @@
+﻿# IDE
+.idea/
+
+# data & generated artifacts (DO NOT COMMIT)
+data/
+outputs/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# env
+.venv/
+env/
