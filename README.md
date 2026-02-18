@@ -1,4 +1,3 @@
-```markdown
 # Representation Localization of Conditioning Signals in Diffusion Models for Music Emotion Generation
 
 Research prototype investigating how conditioning signals are represented, localized, and linearly decodable inside conditional diffusion models trained for symbolic music emotion generation.
@@ -25,9 +24,9 @@ This study investigates:
 
 Key questions:
 
-- At which network layers does class information emerge?
-- How stable is conditioning information across diffusion timesteps?
-- Is class decodability driven by conditioning input or content inference?
+* At which network layers does class information emerge?
+* How stable is conditioning information across diffusion timesteps?
+* Is class decodability driven by conditioning input or content inference?
 
 ---
 
@@ -37,21 +36,23 @@ We train a conditional DDPM on piano-roll representations derived from the EMOPI
 
 Pipeline:
 
-MIDI → piano-roll preprocessing  
-→ conditional diffusion training  
-→ intermediate feature extraction  
-→ layer-wise linear probing  
-→ causal conditioning ablation  
+```
+MIDI → piano-roll preprocessing
+     → conditional diffusion training
+     → intermediate feature extraction
+     → layer-wise linear probing
+     → causal conditioning ablation
+```
 
 ---
 
 ## Model Architecture
 
-- DDPM forward noise process  
-- U-Net backbone  
-- sinusoidal timestep embedding  
-- learned class embedding  
-- conditioning injected into intermediate feature maps  
+* DDPM forward noise process
+* U-Net backbone
+* sinusoidal timestep embedding
+* learned class embedding
+* conditioning injected into intermediate feature maps
 
 ---
 
@@ -59,27 +60,33 @@ MIDI → piano-roll preprocessing
 
 Hidden features extracted from:
 
-| Layer | Description |
-|---|---|
+| Layer | Description     |
+| ----- | --------------- |
 | down1 | shallow encoder |
-| down2 | mid encoder |
-| mid | bottleneck |
+| down2 | mid encoder     |
+| mid   | bottleneck      |
 
 Across diffusion timesteps:
 
-t = 10  
-t = 50  
-t = 90  
+```
+t = 10
+t = 50
+t = 90
+```
 
 For each (layer, timestep):
 
-1. freeze model  
-2. extract feature tensor  
-3. flatten features  
-4. train linear classifier  
-5. evaluate classification accuracy  
+1. freeze model
+2. extract feature tensor
+3. flatten features
+4. train linear classifier
+5. evaluate classification accuracy
 
-Metric: classification accuracy
+Metric:
+
+```
+classification accuracy
+```
 
 ---
 
@@ -91,8 +98,8 @@ Feature extraction is repeated while forcing a constant class label during condi
 
 Interpretation:
 
-- accuracy collapse → conditioning-driven representation  
-- accuracy preserved → content-inferred representation  
+* accuracy collapse → conditioning-driven representation
+* accuracy preserved → content-inferred representation
 
 ---
 
@@ -100,19 +107,27 @@ Interpretation:
 
 ### 1. Hierarchical Localization of Conditioning Information
 
-- shallow features ≈ random accuracy  
-- mid and deep features linearly separable  
-- conditioning information concentrates in deeper layers  
+* shallow features ≈ random accuracy
+* mid and deep features linearly separable
+* conditioning information concentrates in deeper layers
+
+---
 
 ### 2. Temporal Stability Across Diffusion Process
 
 Class decodability remains stable across multiple noise levels.
 
+Implication:
+
 conditioning information persists throughout the denoising trajectory.
+
+---
 
 ### 3. Causal Origin of Decodability
 
 Fixing conditioning during feature extraction reduces probe accuracy to near random.
+
+Conclusion:
 
 decodability primarily arises from explicit conditioning injection rather than emotion inference from musical structure.
 
@@ -120,39 +135,48 @@ decodability primarily arises from explicit conditioning injection rather than e
 
 ## Example Result
 
-Linear probe accuracy heatmap
+Linear probe accuracy heatmap:
 
-rows → network layers  
-columns → diffusion timesteps  
+* rows → network layers
+* columns → diffusion timesteps
 
-Output:
+Demonstrates emergence and persistence of conditioning representations.
 
+Output saved to:
+
+```
 outputs/figures/probe_heatmap.png
+```
 
 ---
 
 ## Dataset
 
-EMOPIA symbolic music emotion dataset:
+We use the EMOPIA symbolic music emotion dataset:
 
-- emotion-labeled MIDI music  
-- 4 emotion quadrants  
-- fixed-size piano-roll representation  
+* emotion-labeled MIDI music
+* 4 emotion quadrants
+* converted to fixed-size piano-roll representation
 
-Dataset NOT included.
+Dataset is NOT included.
 
-Download and place under:
+Download from official source and place under:
 
+```
 data/EMOPIA/EMOPIA_1.0/
+```
 
-Preprocess:
+Then run preprocessing:
 
+```
 python -m src.emopia_prepare
+```
 
 ---
 
 ## Project Structure
 
+```
 src/
     train.py
     sample.py
@@ -165,92 +189,106 @@ src/
 data/
 outputs/
 README.md
+```
 
 ---
 
 ## Installation
 
-conda create -n musicdiff python=3.10  
-conda activate musicdiff  
+```
+conda create -n musicdiff python=3.10
+conda activate musicdiff
 
-pip install torch torchvision  
-pip install numpy matplotlib scikit-learn tqdm pyyaml  
+pip install torch torchvision
+pip install numpy matplotlib scikit-learn tqdm pyyaml
+```
 
 ---
 
 ## Training
 
+```
 python -m src.train
+```
 
 ---
 
 ## Sampling
 
+```
 python -m src.sample
+```
 
 ---
 
 ## Representation Extraction
 
+```
 python -m src.extract_repr
+```
 
 ---
 
 ## Linear Probing
 
+```
 python -m src.probe
+```
 
 ---
 
 ## Reproducibility Notes
 
-- fixed piano-roll resolution  
-- logistic regression probe  
-- flattened features  
-- full dataset evaluation  
-- no probe fine-tuning  
+* dataset fixed resolution piano-roll
+* linear classifier = logistic regression
+* features flattened before probing
+* full-dataset evaluation
+* no classifier fine-tuning
 
 ---
 
 ## Research Contribution
 
-- empirical localization of conditioning representations  
-- probing framework for diffusion models  
-- causal validation separating conditioning vs content  
-- reproducible analysis pipeline  
+This repository provides:
+
+* empirical localization of conditioning representations in diffusion models
+* layer-wise probing framework for generative models
+* causal validation separating conditioning from content inference
+* reproducible representation analysis pipeline
 
 ---
 
 ## Limitations
 
-- single architecture  
-- single dataset  
-- discrete class conditioning  
-- linear probe only  
+* single architecture (U-Net DDPM)
+* single dataset (EMOPIA)
+* discrete class conditioning only
+* linear probe evaluation only
 
 ---
 
 ## Future Work
 
-- cross-architecture comparison  
-- mutual information estimation  
-- attention attribution  
-- classifier-free guidance probing  
-- text-conditioned diffusion  
+* cross-architecture comparison
+* mutual information estimation
+* attention attribution analysis
+* classifier-free guidance probing
+* text-conditioned diffusion models
 
 ---
 
 ## Citation
 
+```
 @misc{wang2026diffusionrepr,
   title={Representation Localization of Conditioning Signals in Diffusion Models},
   author={Ruyi Wang},
   year={2026}
 }
+```
 
 ---
 
 ## License
 
 MIT License
-```
